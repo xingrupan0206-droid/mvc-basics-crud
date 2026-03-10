@@ -10,14 +10,22 @@ Voor het centreren van de inhoud gebruiken we Bootstrap:
 -->
 <div class="container">
 
-<!-- Terugkoppeling naar de gebruiker -->
-<div class="row mt-3 d-<?= $data['display']; ?> justify-content-center">
-    <div class="col-10 text-begin text-primary">
-        <div class="alert alert-success" role="alert">
-            <?= $data['message']; ?>
+    <!-- Terugkoppeling naar de gebruiker -->
+    <div class="row mt-3 d-<?= $data['display']; ?> justify-content-center">
+        <div class="col-10 text-begin text-primary">
+            <div class="alert alert-success" role="alert">
+                <?= $data['message']; ?>
+            </div>
         </div>
     </div>
-</div>
+    <!-- Knop voor het maken van een nieuw smartphone record -->
+    <div class="row mt-3 d-flex justify-content-center">
+        <div class="col-10 text-begin text-danger">
+            <a href="<?= URLROOT; ?>/SmartphoneController/create" class="btn btn-warning" role="button">Nieuwe
+                smartphone
+            </a>
+        </div>
+    </div>
 
     <!-- Titel rij -->
     <div class="row mt-3 d-flex justify-content-center">
@@ -53,8 +61,8 @@ Voor het centreren van de inhoud gebruiken we Bootstrap:
                 <tbody>
                     <?php
                     // Loop door alle smartphones die vanuit de controller zijn meegegeven
-                    foreach ($data['result'] as $smartphone) :
-                    ?>
+                    foreach ($data['result'] as $smartphone):
+                        ?>
                         <tr>
                             <td><?= $smartphone->Merk; ?></td>
                             <td><?= $smartphone->Model; ?></td>
@@ -72,8 +80,8 @@ Voor het centreren van de inhoud gebruiken we Bootstrap:
 
                             </td>
                         </tr>
-                    <?php
-                    // Einde foreach-loop
+                        <?php
+                        // Einde foreach-loop
                     endforeach;
                     ?>
                 </tbody>
